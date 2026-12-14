@@ -1,0 +1,36 @@
+identity:
+  name: sponsor_picks
+  author: radar-lab
+  label:
+    en_US: Best newsletters to sponsor (Pro, business)
+description:
+  human:
+    en_US: The newsletters Radar Lab recommends your business sponsor, best first, with why and how to book.
+  llm: 'Radar Lab Pro with a business connected. The newsletters Radar recommends that business sponsor, best first: why each fits, readers, subscribers and price, how to book and who to contact, past sponsors, competitors there and proof.'
+parameters:
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+  human_description:
+    en_US: How many results to return (1-40, default 10). (Radar Lab Pro with a business connected only.)
+  llm_description: How many results to return (1-40, default 10). (Radar Lab Pro with a business connected only.)
+  min: 1
+  max: 40
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/sponsor_picks.py

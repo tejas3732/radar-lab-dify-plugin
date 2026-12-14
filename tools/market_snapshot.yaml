@@ -1,0 +1,34 @@
+identity:
+  name: market_snapshot
+  author: radar-lab
+  label:
+    en_US: Market snapshot (Free)
+description:
+  human:
+    en_US: 'One market at a glance: how many brands advertise there and the most active and newest ones.'
+  llm: 'Radar Lab Free only. One market at a glance, for example "Marketing" or "AI": how many brands Radar observed advertising there, the 5 most active in the last 90 days and the 5 newly observed in the last 30 days. Pro accounts use Brands in a market instead.'
+parameters:
+- name: market
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Market
+  human_description:
+    en_US: A Radar market name, for example "Marketing" or "AI". An unknown name returns the list of markets. (Radar Lab Free only.)
+  llm_description: A Radar market name, for example "Marketing" or "AI". An unknown name returns the list of markets. (Radar Lab Free only.)
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/market_snapshot.py

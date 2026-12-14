@@ -1,0 +1,43 @@
+identity:
+  name: newsletter_details
+  author: radar-lab
+  label:
+    en_US: Newsletter details
+description:
+  human:
+    en_US: 'Everything Radar Lab has on one newsletter: sponsors, frequency, trend and (Pro) prices and contacts.'
+  llm: 'One newsletter in detail: markets, observed publishing frequency, sponsors observed, repeat rate and sponsor trend. Pro adds the full sponsor list, subscribers, price, how to book, contacts, proof links and, with a business connected, how well it fits that business. Accepts a name, website or newsletter_id.'
+parameters:
+- name: newsletter
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Newsletter
+  human_description:
+    en_US: Newsletter name or website, for example "Growth Memo" or "growth-memo.com".
+  llm_description: Newsletter name or website, for example "Growth Memo" or "growth-memo.com".
+- name: newsletter_id
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Newsletter id
+  human_description:
+    en_US: Radar newsletter_id from an earlier Radar Lab answer.
+  llm_description: Radar newsletter_id from an earlier Radar Lab answer.
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/newsletter_details.py

@@ -1,0 +1,90 @@
+identity:
+  name: brand_mentions
+  author: radar-lab
+  label:
+    en_US: Brand mentions (Pro)
+description:
+  human:
+    en_US: Which newsletters wrote about a brand in their articles (not ads), with quotes and links.
+  llm: 'Radar Lab Pro. Brands newsletters wrote about in their articles, not their ads (last 90 days): issue counts, newsletters and the latest quote with a link. Name a brand; with a business connected you can instead see the most-mentioned brands in your market or your competitors'' mentions.'
+parameters:
+- name: scope
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Scope
+  human_description:
+    en_US: '"my_market": the newsletters that fit your business (default). "competitors": your competitors on file. Ignored when a company is named. (Radar Lab Pro with a business connected only.)'
+  llm_description: '"my_market": the newsletters that fit your business (default). "competitors": your competitors on file. Ignored when a company is named. (Radar Lab Pro with a business connected only.)'
+  options:
+  - value: my_market
+    label:
+      en_US: my market
+  - value: competitors
+    label:
+      en_US: competitors
+- name: company
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company
+  human_description:
+    en_US: Company name or website, for example "Semrush" or "semrush.com". (Radar Lab Pro only.)
+  llm_description: Company name or website, for example "Semrush" or "semrush.com". (Radar Lab Pro only.)
+- name: company_id
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company id
+  human_description:
+    en_US: Exact Radar company_id from an earlier Radar Lab answer. (Radar Lab Pro only.)
+  llm_description: Exact Radar company_id from an earlier Radar Lab answer. (Radar Lab Pro only.)
+- name: days
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Days
+  human_description:
+    en_US: Only mentions in the last this many days (1-90). Default 30. Only for the market or competitors list; a named company always shows its last 90 days. (Radar Lab Pro with a business connected only.)
+  llm_description: Only mentions in the last this many days (1-90). Default 30. Only for the market or competitors list; a named company always shows its last 90 days. (Radar Lab Pro with a business connected only.)
+  min: 1
+  max: 90
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+  human_description:
+    en_US: How many results to return (1-25, default 15). Only for the market or competitors list; a named company always shows its last 90 days. (Radar Lab Pro with a business connected only.)
+  llm_description: How many results to return (1-25, default 15). Only for the market or competitors list; a named company always shows its last 90 days. (Radar Lab Pro with a business connected only.)
+  min: 1
+  max: 25
+- name: cursor
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Next page
+  human_description:
+    en_US: next_cursor or next_page value from an earlier answer, to see more. (Radar Lab Pro with a business connected only.)
+  llm_description: next_cursor or next_page value from an earlier answer, to see more. (Radar Lab Pro with a business connected only.)
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/brand_mentions.py

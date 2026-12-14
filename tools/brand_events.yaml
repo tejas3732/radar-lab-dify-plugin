@@ -1,0 +1,118 @@
+identity:
+  name: brand_events
+  author: radar-lab
+  label:
+    en_US: Brand events (Pro)
+description:
+  human:
+    en_US: 'When a brand''s newsletter advertising changed: first seen, bursts, went quiet, came back.'
+  llm: 'Radar Lab Pro. Moments when a brand''s newsletter advertising changed: first seen, an ad burst (3+ newsletters in 7 days), went quiet, came back, or promoted an event, with dates, newsletters and proof links. Name a brand; with a business connected you can instead ask about your market or your competitors.'
+parameters:
+- name: scope
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Scope
+  human_description:
+    en_US: '"my_market": the newsletters that fit your business (default). "competitors": your competitors on file. Ignored when a company is named. (Radar Lab Pro with a business connected only.)'
+  llm_description: '"my_market": the newsletters that fit your business (default). "competitors": your competitors on file. Ignored when a company is named. (Radar Lab Pro with a business connected only.)'
+  options:
+  - value: my_market
+    label:
+      en_US: my market
+  - value: competitors
+    label:
+      en_US: competitors
+- name: event
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Event
+  human_description:
+    en_US: Only one kind of event. Default any. (Radar Lab Pro only.)
+  llm_description: Only one kind of event. Default any. (Radar Lab Pro only.)
+  options:
+  - value: first_seen
+    label:
+      en_US: first seen
+  - value: burst
+    label:
+      en_US: burst
+  - value: went_quiet
+    label:
+      en_US: went quiet
+  - value: came_back
+    label:
+      en_US: came back
+  - value: event
+    label:
+      en_US: event
+  - value: any
+    label:
+      en_US: any
+- name: company
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company
+  human_description:
+    en_US: Company name or website, for example "Semrush" or "semrush.com". (Radar Lab Pro only.)
+  llm_description: Company name or website, for example "Semrush" or "semrush.com". (Radar Lab Pro only.)
+- name: company_id
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company id
+  human_description:
+    en_US: Exact Radar company_id from an earlier Radar Lab answer. (Radar Lab Pro only.)
+  llm_description: Exact Radar company_id from an earlier Radar Lab answer. (Radar Lab Pro only.)
+- name: days
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Days
+  human_description:
+    en_US: Only events in the last this many days (1-365). (Radar Lab Pro only.)
+  llm_description: Only events in the last this many days (1-365). (Radar Lab Pro only.)
+  min: 1
+  max: 365
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+  human_description:
+    en_US: How many results to return (1-25, default 15). (Radar Lab Pro only.)
+  llm_description: How many results to return (1-25, default 15). (Radar Lab Pro only.)
+  min: 1
+  max: 25
+- name: cursor
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Next page
+  human_description:
+    en_US: next_cursor or next_page value from an earlier answer, to see more. (Radar Lab Pro only.)
+  llm_description: next_cursor or next_page value from an earlier answer, to see more. (Radar Lab Pro only.)
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/brand_events.py

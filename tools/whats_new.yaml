@@ -1,0 +1,36 @@
+identity:
+  name: whats_new
+  author: radar-lab
+  label:
+    en_US: What's new (Pro, business)
+description:
+  human:
+    en_US: 'Recent changes for your business: new sponsors in your picks and brands moving in your market.'
+  llm: 'Radar Lab Pro with a business connected. Recent changes Radar spotted for the business: new sponsors in its picks, newsletters becoming a better or worse fit, and brands (competitors marked) sponsoring in its market.'
+parameters:
+- name: days
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Days
+  human_description:
+    en_US: How many days back (1-90, default 14). (Radar Lab Pro with a business connected only.)
+  llm_description: How many days back (1-90, default 14). (Radar Lab Pro with a business connected only.)
+  min: 1
+  max: 90
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/whats_new.py

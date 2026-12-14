@@ -1,0 +1,74 @@
+identity:
+  name: company_intelligence
+  author: radar-lab
+  label:
+    en_US: Company intelligence (Pro)
+description:
+  human:
+    en_US: 'One company''s full profile: identity, sponsorship, signals, editorial coverage and evidence.'
+  llm: 'Radar Lab Pro. One company''s full profile in separate sections: identity, sponsorship, signals (events and news), editorial (articles that named it) and evidence (proof links and what Radar is missing). Observations only.'
+parameters:
+- name: company
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company
+  human_description:
+    en_US: Company name or website, for example "Semrush" or "semrush.com". Needed unless company_id is given. (Radar Lab Pro only.)
+  llm_description: Company name or website, for example "Semrush" or "semrush.com". Needed unless company_id is given. (Radar Lab Pro only.)
+- name: company_id
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company id
+  human_description:
+    en_US: Exact Radar company_id from an earlier Radar Lab answer. (Radar Lab Pro only.)
+  llm_description: Exact Radar company_id from an earlier Radar Lab answer. (Radar Lab Pro only.)
+- name: sections
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Sections
+  human_description:
+    en_US: 'Only these sections, comma-separated: identity, sponsorship, signals, editorial, evidence. Default all. (Radar Lab Pro only.)'
+  llm_description: 'Only these sections, comma-separated: identity, sponsorship, signals, editorial, evidence. Default all. (Radar Lab Pro only.)'
+- name: days
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Days
+  human_description:
+    en_US: 'Window for signals: 30, 90 (default), 180 or 365. (Radar Lab Pro only.)'
+  llm_description: 'Window for signals: 30, 90 (default), 180 or 365. (Radar Lab Pro only.)'
+  options:
+  - value: '30'
+    label:
+      en_US: '30'
+  - value: '90'
+    label:
+      en_US: '90'
+  - value: '180'
+    label:
+      en_US: '180'
+  - value: '365'
+    label:
+      en_US: '365'
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/company_intelligence.py

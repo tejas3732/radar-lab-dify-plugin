@@ -1,0 +1,34 @@
+identity:
+  name: compare_brands
+  author: radar-lab
+  label:
+    en_US: Compare brands (Pro)
+description:
+  human:
+    en_US: 'Two to four companies side by side: newsletters, overlap, activity and how each pitches.'
+  llm: 'Radar Lab Pro. Two to four companies side by side on the same records: newsletters and placements observed, activity in the last 90 days and 12 months, shared and exclusive newsletters with overlap, repeat relationships, markets and how each pitches. Observed sponsorships only: no spend or ROI.'
+parameters:
+- name: companies
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Companies
+  human_description:
+    en_US: 'Two to four companies, comma-separated: names, websites or company_ids, for example "Attio, hubspot.com". (Radar Lab Pro only.)'
+  llm_description: 'Two to four companies, comma-separated: names, websites or company_ids, for example "Attio, hubspot.com". (Radar Lab Pro only.)'
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/compare_brands.py

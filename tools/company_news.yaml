@@ -1,0 +1,96 @@
+identity:
+  name: company_news
+  author: radar-lab
+  label:
+    en_US: Company news (Pro)
+description:
+  human:
+    en_US: Funding, acquisitions and launches that newsletters reported about a company.
+  llm: Radar Lab Pro. Funding rounds, acquisitions and launches newsletters reported (last 90 days), with amounts and investors as written, how many newsletters reported it and a quote with a link. Name a company; with a business connected you can instead see the most widely reported news in your market.
+parameters:
+- name: kind
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Kind
+  human_description:
+    en_US: Only this kind of news. Default "any". (Radar Lab Pro only.)
+  llm_description: Only this kind of news. Default "any". (Radar Lab Pro only.)
+  options:
+  - value: funding
+    label:
+      en_US: funding
+  - value: acquisition
+    label:
+      en_US: acquisition
+  - value: launch
+    label:
+      en_US: launch
+  - value: any
+    label:
+      en_US: any
+- name: company
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company
+  human_description:
+    en_US: Company name or website, for example "Semrush" or "semrush.com". (Radar Lab Pro only.)
+  llm_description: Company name or website, for example "Semrush" or "semrush.com". (Radar Lab Pro only.)
+- name: company_id
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company id
+  human_description:
+    en_US: Exact Radar company_id from an earlier Radar Lab answer. (Radar Lab Pro only.)
+  llm_description: Exact Radar company_id from an earlier Radar Lab answer. (Radar Lab Pro only.)
+- name: days
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Days
+  human_description:
+    en_US: 'Market view: only news in the last this many days (1-90). Default 30. Only for the market or competitors list; a named company always shows its last 90 days. (Radar Lab Pro with a business connected only.)'
+  llm_description: 'Market view: only news in the last this many days (1-90). Default 30. Only for the market or competitors list; a named company always shows its last 90 days. (Radar Lab Pro with a business connected only.)'
+  min: 1
+  max: 90
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+  human_description:
+    en_US: How many results to return (1-25, default 15). Only for the market or competitors list; a named company always shows its last 90 days. (Radar Lab Pro with a business connected only.)
+  llm_description: How many results to return (1-25, default 15). Only for the market or competitors list; a named company always shows its last 90 days. (Radar Lab Pro with a business connected only.)
+  min: 1
+  max: 25
+- name: cursor
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Next page
+  human_description:
+    en_US: next_cursor or next_page value from an earlier answer, to see more. (Radar Lab Pro with a business connected only.)
+  llm_description: next_cursor or next_page value from an earlier answer, to see more. (Radar Lab Pro with a business connected only.)
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/company_news.py

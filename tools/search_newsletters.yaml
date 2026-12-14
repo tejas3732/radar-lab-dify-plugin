@@ -1,0 +1,92 @@
+identity:
+  name: search_newsletters
+  author: radar-lab
+  label:
+    en_US: Search newsletters
+description:
+  human:
+    en_US: Find newsletters by keyword, market or similarity, optionally only ones that take sponsors.
+  llm: Search the newsletters Radar Lab tracks by keywords, market or (Pro) similarity to a newsletter, optionally only ones that take sponsors or (Pro) have a minimum subscriber count. Free returns up to 5 results; Pro returns more, with prices, how to book and sponsors seen.
+parameters:
+- name: keywords
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Keywords
+  human_description:
+    en_US: One or two words in newsletter names or topics, for example "SEO" or "AI". Long phrases find little.
+  llm_description: One or two words in newsletter names or topics, for example "SEO" or "AI". Long phrases find little.
+- name: market
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Market
+  human_description:
+    en_US: A Radar market name, for example "Marketing". An unknown name returns the list of markets.
+  llm_description: A Radar market name, for example "Marketing". An unknown name returns the list of markets.
+- name: similar_to
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Similar to
+  human_description:
+    en_US: 'A newsletter name, website or newsletter_id: finds newsletters in the same markets. (Radar Lab Pro only.)'
+  llm_description: 'A newsletter name, website or newsletter_id: finds newsletters in the same markets. (Radar Lab Pro only.)'
+- name: takes_sponsors
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Takes sponsors
+  human_description:
+    en_US: '"yes": Radar has seen at least one sponsor. "repeat" (Pro): a brand came back for more. Default "any".'
+  llm_description: '"yes": Radar has seen at least one sponsor. "repeat" (Pro): a brand came back for more. Default "any".'
+  options:
+  - value: any
+    label:
+      en_US: any
+  - value: 'yes'
+    label:
+      en_US: 'yes'
+  - value: repeat
+    label:
+      en_US: repeat
+- name: min_subscribers
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Minimum subscribers
+  human_description:
+    en_US: Only newsletters with at least this many subscribers on file. (Radar Lab Pro only.)
+  llm_description: Only newsletters with at least this many subscribers on file. (Radar Lab Pro only.)
+  min: 1
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+  human_description:
+    en_US: How many results to return (1-25, default 15). (Radar Lab Pro only.)
+  llm_description: How many results to return (1-25, default 15). (Radar Lab Pro only.)
+  min: 1
+  max: 25
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/search_newsletters.py

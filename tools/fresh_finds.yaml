@@ -1,0 +1,78 @@
+identity:
+  name: fresh_finds
+  author: radar-lab
+  label:
+    en_US: Fresh finds (Pro, business)
+description:
+  human:
+    en_US: New newsletters found on the web for your business, with why they fit and how to pitch.
+  llm: Radar Lab Pro with a business connected. Newsletters Radar does not track yet, found on the web for the business (3 every Monday, Wednesday and Friday), newest first, each labelled proven, open or hidden gem, with why it fits, how to pitch and public contacts. Read-only; never starts new research.
+parameters:
+- name: label
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Label
+  human_description:
+    en_US: 'Only one label: proven, open or hidden_gem. Default any. (Radar Lab Pro with a business connected only.)'
+  llm_description: 'Only one label: proven, open or hidden_gem. Default any. (Radar Lab Pro with a business connected only.)'
+  options:
+  - value: proven
+    label:
+      en_US: proven
+  - value: open
+    label:
+      en_US: open
+  - value: hidden_gem
+    label:
+      en_US: hidden gem
+  - value: any
+    label:
+      en_US: any
+- name: days
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Days
+  human_description:
+    en_US: Only finds delivered in the last this many days (1-365). (Radar Lab Pro with a business connected only.)
+  llm_description: Only finds delivered in the last this many days (1-365). (Radar Lab Pro with a business connected only.)
+  min: 1
+  max: 365
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+  human_description:
+    en_US: How many results to return (1-25, default 10). (Radar Lab Pro with a business connected only.)
+  llm_description: How many results to return (1-25, default 10). (Radar Lab Pro with a business connected only.)
+  min: 1
+  max: 25
+- name: cursor
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Next page
+  human_description:
+    en_US: next_cursor or next_page value from an earlier answer, to see more. (Radar Lab Pro with a business connected only.)
+  llm_description: next_cursor or next_page value from an earlier answer, to see more. (Radar Lab Pro with a business connected only.)
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/fresh_finds.py

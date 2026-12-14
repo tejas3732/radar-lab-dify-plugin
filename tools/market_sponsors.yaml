@@ -1,0 +1,45 @@
+identity:
+  name: market_sponsors
+  author: radar-lab
+  label:
+    en_US: Brands in a market (Pro)
+description:
+  human:
+    en_US: The most active and newest advertisers in a market, or in the newsletters that fit your business.
+  llm: 'Radar Lab Pro. Which brands advertise in a market (for example "AI" or "Finance"): the most active advertisers in the last 90 days and the brands newly observed in the last 30 days, with exact counts. With a business connected and no market, it covers the newsletters that fit that business and marks its competitors.'
+parameters:
+- name: market
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Market
+  human_description:
+    en_US: A Radar market name, for example "AI", "Marketing" or "Finance". Leave out (business connected only) for the newsletters that fit your business. (Radar Lab Pro only.)
+  llm_description: A Radar market name, for example "AI", "Marketing" or "Finance". Leave out (business connected only) for the newsletters that fit your business. (Radar Lab Pro only.)
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+  human_description:
+    en_US: How many results to return (1-30, default 15). (Radar Lab Pro only.)
+  llm_description: How many results to return (1-30, default 15). (Radar Lab Pro only.)
+  min: 1
+  max: 30
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/market_sponsors.py

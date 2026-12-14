@@ -1,0 +1,36 @@
+identity:
+  name: competitor_gaps
+  author: radar-lab
+  label:
+    en_US: Newsletters competitors use (Pro, business)
+description:
+  human:
+    en_US: Newsletters where your competitors advertise and you do not, plus similar untapped ones.
+  llm: Radar Lab Pro with a business connected. Newsletters where the business's competitors were observed and it was not (observed), then similar newsletters nobody like it has sponsored yet (inferred), with proof, readers, price and how to book.
+parameters:
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+  human_description:
+    en_US: How many results to return (1-12, default 8). (Radar Lab Pro with a business connected only.)
+  llm_description: How many results to return (1-12, default 8). (Radar Lab Pro with a business connected only.)
+  min: 1
+  max: 12
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/competitor_gaps.py

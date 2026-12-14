@@ -1,0 +1,63 @@
+identity:
+  name: brand_sponsorships
+  author: radar-lab
+  label:
+    en_US: Brand sponsorships
+description:
+  human:
+    en_US: Which newsletters a company has sponsored, with dates, repeats and proof.
+  llm: 'Which newsletters a company (brand) has sponsored, from Radar Lab''s verified newsletter sightings: dates, how often, whether it came back and links to the issues. Pro adds every newsletter, prices, ad copy and momentum; Free shows a short summary with the 3 most recent newsletters.'
+parameters:
+- name: company
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company
+  human_description:
+    en_US: Company name or website, for example "Semrush" or "semrush.com". Needed unless company_id is given.
+  llm_description: Company name or website, for example "Semrush" or "semrush.com". Needed unless company_id is given.
+- name: company_id
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company id
+  human_description:
+    en_US: Exact Radar company_id from an earlier Radar Lab answer.
+  llm_description: Exact Radar company_id from an earlier Radar Lab answer.
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+  human_description:
+    en_US: How many results to return (1-25, default 15). (Radar Lab Pro only.)
+  llm_description: How many results to return (1-25, default 15). (Radar Lab Pro only.)
+  min: 1
+  max: 25
+- name: cursor
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Next page
+  human_description:
+    en_US: next_cursor or next_page value from an earlier answer, to see more. (Radar Lab Pro only.)
+  llm_description: next_cursor or next_page value from an earlier answer, to see more. (Radar Lab Pro only.)
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/brand_sponsorships.py

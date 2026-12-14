@@ -1,0 +1,59 @@
+identity:
+  author: radar-lab
+  name: radar_lab
+  label:
+    en_US: Radar Lab
+  description:
+    en_US: Newsletter sponsorship intelligence. See which brands sponsor which newsletters, find newsletters to sponsor, and track competitors, brand events, mentions and company news.
+  icon: icon.svg
+  tags:
+  - business
+  - search
+oauth_schema:
+  client_schema:
+  - name: connection_key
+    type: secret-input
+    required: true
+    label:
+      en_US: Connection key
+    placeholder:
+      en_US: Paste a random value, for example from `openssl rand -base64 32`
+    help:
+      en_US: A random value of 43+ characters that only Dify stores. It protects the sign-in. Radar Lab registers Dify automatically, so there is no client ID or secret to copy. Use a different value in each Dify workspace.
+  credentials_schema:
+  - name: access_token
+    type: secret-input
+    label:
+      en_US: Access token
+  - name: refresh_token
+    type: secret-input
+    label:
+      en_US: Refresh token
+  - name: client_id
+    type: secret-input
+    label:
+      en_US: Client id
+  - name: plan
+    type: text-input
+    label:
+      en_US: Radar Lab plan
+tools:
+- tools/brand_sponsorships.yaml
+- tools/search_newsletters.yaml
+- tools/newsletter_details.yaml
+- tools/market_snapshot.yaml
+- tools/market_sponsors.yaml
+- tools/brand_events.yaml
+- tools/brand_mentions.yaml
+- tools/company_news.yaml
+- tools/compare_brands.yaml
+- tools/company_intelligence.yaml
+- tools/related_advertisers.yaml
+- tools/sponsor_picks.yaml
+- tools/competitor_gaps.yaml
+- tools/whats_new.yaml
+- tools/fresh_finds.yaml
+- tools/checkin.yaml
+extra:
+  python:
+    source: provider/radar_lab.py

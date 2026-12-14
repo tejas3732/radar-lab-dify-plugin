@@ -1,0 +1,54 @@
+identity:
+  name: related_advertisers
+  author: radar-lab
+  label:
+    en_US: Related advertisers (Pro)
+description:
+  human:
+    en_US: Brands that sponsor the same newsletters as one brand, highest overlap first.
+  llm: 'Radar Lab Pro. Brands that sponsor the same newsletters as one brand (co-advertisers), highest overlap first, with shared newsletters, timing and markets. Co-advertising only: not a partnership or competitor list.'
+parameters:
+- name: company
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company
+  human_description:
+    en_US: Company name or website, for example "Semrush" or "semrush.com". Needed unless company_id is given. (Radar Lab Pro only.)
+  llm_description: Company name or website, for example "Semrush" or "semrush.com". Needed unless company_id is given. (Radar Lab Pro only.)
+- name: company_id
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Company id
+  human_description:
+    en_US: Exact Radar company_id from an earlier Radar Lab answer. (Radar Lab Pro only.)
+  llm_description: Exact Radar company_id from an earlier Radar Lab answer. (Radar Lab Pro only.)
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: How many
+  human_description:
+    en_US: How many results to return (1-15, default 10). (Radar Lab Pro only.)
+  llm_description: How many results to return (1-15, default 10). (Radar Lab Pro only.)
+  min: 1
+  max: 15
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: Radar's answer status, for example found, not_found, limit_reached, plan_required or invalid.
+    plan:
+      type: string
+      description: free, pro_global or pro_business.
+    message:
+      type: string
+      description: A plain explanation when the answer has one (plan_required, invalid, limits).
+extra:
+  python:
+    source: tools/related_advertisers.py

@@ -1,0 +1,18 @@
+# Never packaged: secrets, local tooling and tests
+.env
+.env.*
+!.env.example
+.connection-key
+.venv/
+venv/
+.git/
+.gitignore
+.pytest_cache/
+__pycache__/
+*.pyc
+tests/
+scripts/
+dist/
+*.difypkg
+.DS_Store
+docs/
